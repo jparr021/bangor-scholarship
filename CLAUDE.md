@@ -13,6 +13,7 @@ Single-file static site (`index.html`) for the Bangor Scholarship Foundation (BS
 - Every link must have an `href` (keyboard and screen-reader access). Don't use `<a onclick>` without one; wire up any script in the `<script>` block at the bottom with `addEventListener` rather than `onclick=` attributes.
 - All pages sit inside `<main id="main">`; a new page goes inside it. A hidden "Skip to main content" link (first thing in `<body>`) jumps keyboard users to the current page's heading.
 - Small gray text uses `--muted` (`#707070`), the lightest gray that still meets the 4.5:1 contrast minimum on white; don't go lighter. Form field text is 16px so iPhones don't zoom in on tap.
+- Photos: web-sized copies live in `images/` (`golf-tee-shot`, `golf-carts`, `golf-putting`, `golf-clubhouse`; the first two also have an `-800` version for phones). Full-size originals are in `images/originals/` on Jeff's computer only (not in GitHub). Resize before adding (about 800px wide for in-page photos, 1400px for headers), and give every photo `alt` text, `width`/`height` and `loading="lazy"`.
 - Edit spots are marked with `✏️` comments. Search for `✏️` to find them.
 - Design: red `#C8102E`, black, white (school colors). Fonts: Playfair Display (headlines) + Barlow (body) + Barlow Condensed (small uppercase labels). The home page has a red hero, a black stats band, a "Class of" spotlight and a golf banner with a date block.
 - Owner (Jeff) edits HTML by hand and is comfortable with it. Keep it a simple single file; do not introduce a framework or build step unless asked.

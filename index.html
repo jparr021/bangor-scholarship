@@ -173,7 +173,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .golf-date-sm b { font-size: 40px; }
 .golf-label { font-family: var(--cond); font-size: 13px; font-weight: 600; color: var(--red); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
 .golf-inner h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 10px; }
-.golf-inner p { font-size: 13px; color: #888; line-height: 1.7; font-weight: 300; }
+.golf-inner p { font-size: 14px; color: #ddd; line-height: 1.7; font-weight: 400; }
+/* Photo behind the home page golf banner, darkened so the text stays readable */
+.golf-section { position: relative; overflow: hidden; }
+.golf-section .golf-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.golf-section::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,26,26,0.94) 0%, rgba(26,26,26,0.86) 50%, rgba(26,26,26,0.45) 100%); }
+.golf-section .golf-inner { position: relative; z-index: 1; min-height: 300px; }
+.golf-section .golf-label { color: #fff; }
 
 /* ── Lower section ── */
 .lower-wrap { background: var(--white); border-top: 1px solid var(--rule); }
@@ -241,6 +247,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* ── Golf page ── */
 .golf-page-hero { background: var(--charcoal); padding: 64px 48px; border-bottom: 4px solid var(--red); }
 .golf-page-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 48px; }
+/* Photo on the right side of the golf page header, fading into the dark background */
+.golf-page-hero::after { content: none; }
+.golf-page-hero { padding-left: 0; padding-right: 0; }
+.golf-page-hero h1 { font-size: clamp(32px, 3.3vw, 42px); }
+@media (min-width: 901px) { .golf-page-hero h1 { white-space: nowrap; } .golf-page-hero .golf-page-inner p { max-width: min(380px, 30vw); } }
+.golf-page-hero .golf-page-inner { grid-template-columns: auto minmax(0, 1fr); gap: 36px; min-height: 340px; padding: 0 48px; }
+.golf-hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; }
+.golf-hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 35% 72%; }
+.golf-hero-photo::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(90deg, var(--charcoal) 1%, rgba(28,28,28,0) 30%); }
+.golf-page-hero .btn-red { margin-top: 20px; }
+.golf-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0 0; }
+.golf-photos figure { margin: 0; }
+.golf-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.golf-photos figcaption { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
 .golf-detail-box { display: flex; flex-direction: column; gap: 16px; }
 .golf-detail-item h4 { font-family: var(--cond); font-size: 13px; font-weight: 600; color: var(--red); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; }
 .golf-detail-item p { font-size: 14px; color: #aaa; font-weight: 300; }
@@ -262,7 +282,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .golf-done { background: var(--black); color: #fff; padding: 32px; margin-top: 24px; border-left: 4px solid var(--red); }
 .golf-done h3 { color: #fff; margin: 0 0 8px; }
 .golf-done p { color: #ccc; margin: 0; }
-@media (max-width: 600px) { .golf-form .form-row { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .golf-form .form-row, .golf-photos { grid-template-columns: 1fr; } }
 
 .detail-label { font-family: var(--cond); font-size: 13px; font-weight: 600; color: var(--red); letter-spacing: 0.14em; text-transform: uppercase; }
 
@@ -367,6 +387,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .page-hero::after, .golf-page-hero::after, .donate-hero::after { font-size: 150px; bottom: -40px; }
   .paths-grid, .lower-section, .content-grid, .contact-grid, .donate-ways, .people-grid, .footer-main { grid-template-columns: 1fr; }
   .golf-inner, .golf-page-inner { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px; }
+  .golf-page-hero { padding-top: 0; }
+  .golf-page-hero .golf-page-inner { grid-template-columns: 1fr; padding: 28px 0 0; min-height: 0; gap: 24px; }
+  .golf-hero-photo { position: relative; width: auto; height: 260px; margin: 0 -24px; }
+  .golf-hero-photo::after { inset: 0 0 -2px; background: linear-gradient(0deg, var(--charcoal) 0%, rgba(26,26,26,0) 30%); }
+  .golf-section::after { background: rgba(26,26,26,0.82); }
   .section-header { grid-template-columns: 1fr; }
   .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--rule); padding: 12px 0; }
   .nav-links.open { display: flex; }
@@ -548,6 +573,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
   <!-- Golf Banner -->
   <section class="golf-section">
+    <!-- ✏️ UPDATE: golf banner photo (background only, so alt stays empty) -->
+    <img class="golf-bg" src="images/golf-carts.jpg" srcset="images/golf-carts-800.jpg 800w, images/golf-carts.jpg 1400w" sizes="100vw" width="1400" height="1050" alt="" loading="lazy">
     <div class="golf-inner">
       <div class="golf-date">Jul<b>3</b>2027</div><!-- ✏️ UPDATE: golf date -->
       <div>
@@ -726,14 +753,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   ============================================================ -->
 <div id="page-golf" class="page">
   <div class="golf-page-hero">
+    <!-- ✏️ UPDATE: golf page main photo -->
+    <div class="golf-hero-photo"><img src="images/golf-tee-shot.jpg" srcset="images/golf-tee-shot-800.jpg 800w, images/golf-tee-shot.jpg 1400w" sizes="(max-width: 900px) 100vw, 56vw" width="1400" height="1050" alt="A golfer teeing off at Fox Hollow with wooded hills in the distance" loading="lazy"></div>
     <div class="golf-page-inner">
       <div class="golf-date">Jul<b>3</b>2027</div><!-- ✏️ UPDATE: golf date -->
       <div>
         <div class="page-label">Annual Fundraiser</div>
-        <h1 style="font-family:var(--serif);font-size:42px;font-weight:400;color:#fff;line-height:1.15;margin-bottom:12px;">Myrna &amp; Casey Davis<br>Memorial Golf Outing</h1>
-        <p style="font-size:14px;color:#888;font-weight:300;line-height:1.75;">All proceeds go directly to scholarships for Bangor students.</p>
+        <h1 style="font-family:var(--serif);font-weight:400;color:#fff;line-height:1.15;margin-bottom:12px;">Myrna &amp; Casey Davis<br>Memorial Golf Outing</h1>
+        <p style="font-size:14px;color:#bbb;font-weight:300;line-height:1.75;">All proceeds go directly to scholarships for Bangor students.</p>
+        <a href="#golf/register" class="btn-red" id="golf-register-btn">Register a team</a>
       </div>
-      <a href="#golf/register" class="btn-red" id="golf-register-btn">Register a team</a>
     </div>
   </div>
   <div class="rule-banner"></div>
@@ -779,6 +808,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
         </div>
         <p style="margin-top:32px;font-size:16px;font-weight:600;color:var(--black);">See you on July 3!</p>
+
+        <!-- ✏️ UPDATE: photos from past outings -->
+        <h3>From past outings</h3>
+        <div class="golf-photos">
+          <figure>
+            <img src="images/golf-putting.jpg" width="800" height="600" alt="A golfer putting on the practice green while a crowd watches" loading="lazy">
+            <figcaption>A putt-off to settle the Men&rsquo;s Division, 2018</figcaption>
+          </figure>
+          <figure>
+            <img src="images/golf-clubhouse.jpg" width="800" height="600" alt="Golfers gathered at picnic tables outside the Fox Hollow clubhouse" loading="lazy">
+            <figcaption>Getting together at the clubhouse, 2023</figcaption>
+          </figure>
+        </div>
 
         <!-- Team registration. Entries go to the Google Sheet set up in setup/golf-registration.gs (GOLF_FORM_URL at the top of this file). -->
         <section id="register" class="golf-register">
