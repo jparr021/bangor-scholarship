@@ -105,6 +105,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .btn-outline-white { background: transparent; color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 32px; display: inline-block; border: 1px solid rgba(255,255,255,0.25); transition: background 0.15s, border-color 0.15s; white-space: nowrap; }
 .btn-outline-white:hover { background: var(--red); border-color: var(--red); }
 
+/* ── Application deadline banner (home page) ── */
+.app-banner { background: var(--black); color: #fff; }
+.app-banner-inner { max-width: 1140px; margin: 0 auto; padding: 14px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.app-banner p { font-size: 16px; line-height: 1.5; }
+.app-banner a:focus-visible { outline-color: #fff; }
+
 /* ── Hero (red, with a faint BSF watermark) ── */
 .hero-wrap { background: var(--red); position: relative; overflow: hidden; }
 .hero-wrap::after { content: "BSF"; position: absolute; right: -30px; bottom: -80px; font-family: var(--serif); font-weight: 700; font-size: 340px; line-height: 1; color: rgba(255,255,255,0.07); pointer-events: none; }
@@ -345,6 +351,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .topbar, .nav-inner, .page-hero, .page-content, .paths-section, .lower-section, .golf-inner, .footer-main, .footer-bottom, .donate-hero, .golf-page-hero { padding-left: 24px; padding-right: 24px; }
+  .app-banner-inner { padding: 14px 24px; }
   .hero { padding: 56px 24px 64px; }
   .hero h1 { font-size: 42px; }
   .hero-wrap::after { font-size: 200px; bottom: -50px; }
@@ -382,6 +389,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 <!-- ✏️ UPDATE: Contact email address -->
 <script>var CONTACT_EMAIL = "president@bangorscholarshipfoundation.org";</script>
+
+<!-- ✏️ UPDATE: Application deadline, as YEAR-MONTH-DAY. Runs the "applications are open" banner on the home page,
+     which hides itself the day after. Change it when the next application is posted. Use "" for no banner. -->
+<script>var APPLICATION_DEADLINE = "2027-03-15";</script>
 
 <!-- ✏️ UPDATE: Golf registration Web app URL (ends in /exec). Setup steps are in setup/golf-registration.gs.
      While this is empty, the golf form opens an email to CONTACT_EMAIL instead. -->
@@ -433,6 +444,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   PAGE: HOME
   ============================================================ -->
 <div id="page-home" class="page active">
+
+  <!-- Application deadline banner. The dates come from APPLICATION_DEADLINE at the top of this file. -->
+  <section class="app-banner" id="app-banner" aria-label="Application deadline" hidden>
+    <div class="app-banner-inner">
+      <p><strong><span id="app-banner-year"></span> scholarship applications are open.</strong> Due <span id="app-banner-date"></span>.</p>
+      <a href="#application" class="btn-red">Get the application</a>
+    </div>
+  </section>
+  <script>
+  // Runs right here (not at the bottom) so the page doesn't jump when the banner appears
+  (function () {
+    var d = APPLICATION_DEADLINE.split('-').map(Number);
+    if (d.length !== 3 || new Date() >= new Date(d[0], d[1] - 1, d[2] + 1)) return;
+    document.getElementById('app-banner-year').textContent = d[0];
+    document.getElementById('app-banner-date').textContent =
+      new Date(d[0], d[1] - 1, d[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    document.getElementById('app-banner').hidden = false;
+  })();
+  </script>
 
   <!-- Hero -->
   <div class="hero-wrap">
